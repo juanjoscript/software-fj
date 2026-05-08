@@ -1,19 +1,23 @@
 from abc import ABC, abstractmethod
 from exceptions import ServiceNotAvailableError, InvalidParameterError
 
+# Interfaz base para los servicios del sistema
 class Service(ABC):
     
     @abstractmethod
     def calculate_cost(self):
+        # Calcula y retorna el costo del servicio
         pass
     
     @abstractmethod
     def describe(self):
+        # Retorna una descripción textual del servicio
         pass
 
+# Servicio específico de reservación de habitaciones
 class RoomReservation(Service):
     def __init__(self, room_type, nights, available=True):
-        
+        # Inicializa el tipo de habitación, noches y disponibilidad
         if nights <= 0:
             raise InvalidParameterError("Nights must be greater than 0.")
         

@@ -3,13 +3,16 @@ from logger import log_event
 from client import Client
 from reservation import Reservation
 
+# Clase principal que administra clientes, servicios y reservaciones
 class System:
     def __init__(self):
+        # Inicializa las listas de almacenamiento del sistema
         self.__clients = []
         self.__services = []
         self.__reservations = []
         
     def register_client(self, name, email, phone):
+        # Intenta crear un cliente y agregarlo al sistema, manejando errores
         try:
             client = Client(name, email, phone)
             self.__clients.append(client)
@@ -20,6 +23,7 @@ class System:
         
         else:
             log_event(f"Registered new client: {client.name}")
+            print(f"Client '{client.name}' registered successfully.")
             
     def register_service(self, service):
         try:
@@ -31,8 +35,9 @@ class System:
             log_event(f"Failed to register service: {e}", level="ERROR")
             print(f"Error registering service: {e}")
             
-        else: 
+        else:
             log_event(f"Registered new service: {service.describe()}")
+            print(f"Service '{service.describe()}' registered successfully.")
             
     def create_reservation(self, client, service, duration):
         try:
@@ -49,6 +54,7 @@ class System:
         
         else:
             log_event(f"Created new reservation for client: {client.name} - Service: {service.describe()}")
+            print(f"Reservation created for '{client.name}' - Service: {service.describe()}")
             
     
     def get_clients(self):

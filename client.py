@@ -3,12 +3,14 @@ from exceptions import InvalidDataError
 # Clase cliente que representa a un cliente del sistema
 class Client:
     def __init__(self, name, email, phone):
+        # Inicializa un cliente con nombre, email y teléfono, e invoca la validación
         self.__name = name
         self.__email = email
         self.__phone = phone
         self.__validate()
         
     def __validate(self):
+        # Verifica que los datos del cliente sean correctos y válidos
         if not self.__name or not self.__email or not self.__phone:
             raise InvalidDataError("All fields are required.")
         

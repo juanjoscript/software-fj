@@ -1,7 +1,10 @@
 from exceptions import InvalidReservationError, ServiceNotAvailableError
+from logger import log_event
 
+# Representa una reservación hecha por un cliente para un servicio específico
 class Reservation:
     def __init__(self, client, service, duration, state="pending"):
+        # Asocia cliente, servicio, duración y estado inicial
         self.client = client
         self.service = service
         self.duration = duration
@@ -9,6 +12,7 @@ class Reservation:
         
         
     def confirm(self):
+        # Cambia el estado de la reservación a confirmada si está pendiente
         try:
             if self.state != "pending":
                 raise InvalidReservationError("Only pending reservations can be confirmed.")
@@ -43,6 +47,7 @@ class Reservation:
         except (InvalidReservationError, ServiceNotAvailableError) as e:
             print(f"Error processing reservation: {e}")
             return None
-    
+
         finally:
+            log_event(f"Attempted to process reservation for {self.client.name} - State: {self.state}")
             print(f"[LOG] Attempted to process reservation for {self.client.name} - State: {self.state}")
